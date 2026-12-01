@@ -604,7 +604,7 @@ nav button{position:relative}
         <dt>🗺️ Maps</dt><dd>Amap · 腾讯地图 <small>(in WeChat)</small></dd>
         <dt>🍜 Food Delivery</dt><dd>Meituan · Taobao 闪购 <small>(in Taobao)</small></dd>
         <dt>🎟️ Tickets</dt><dd>Trip.com</dd>
-        <dt>⛴️ Gulangyu Ferry</dt><dd>厦门轮渡+ <small>(mini program in WeChat)</small></dd>
+        <dt>⛴️ Gulangyu Ferry</dt><dd>屿见厦门 <small>(mini program in Alipay / WeChat)</small></dd>
       </dl>
     </div>
 
@@ -651,7 +651,7 @@ nav button{position:relative}
       <ol class="scams">
         <li><details><summary>Gulangyu ferry touts</summary>
           <p><b>What happens:</b> Near the piers, touts, sometimes taxi drivers, claim official tickets are sold out and push &quot;package tickets&quot; with attractions or a guide, at several times the price. Unlicensed guides then lead you to pearl and tea shops that pay them commission.</p>
-          <p><b>Tips:</b> Book ferry tickets yourself on the 厦门轮渡+ mini program, using your passport. Ignore anyone selling tickets or tours at the pier.</p></details></li>
+          <p><b>Tips:</b> Book ferry tickets yourself on the 屿见厦门 mini program, using your passport. Ignore anyone selling tickets or tours at the pier.</p></details></li>
         <li><details><summary>Seafood rip-offs</summary>
           <p><b>What happens:</b> Drivers or trishaw riders &quot;recommend&quot; seafood places that pay them. Prices are quoted per 两, making the bill 10× what you expected per 斤. Live seafood is weighed with water or swapped for dead stock, and cooking fees only appear on the bill. <span class="where">(Zengcuo'an, Gulangyu, beach stalls)</span></p>
           <p><b>Tips:</b> Choose places with clearly marked prices, confirm the price per 斤 and the cooking fee before ordering, and watch the weighing.</p></details></li>
@@ -3156,7 +3156,7 @@ if (params.get("card")) { document.querySelector('nav [data-tab="trip"]').hidden
 
 // ---- update checker: an open copy (Home Screen app / old tab) moves to the latest published version ----
 // HB_VER must equal VERSION in sw.js: bump both on every deploy.
-const HB_VER = "xm27-v83";
+const HB_VER = "xm27-v84";
 const HBU = { last: 0, ready: "" };
 (() => { const q = new URLSearchParams(location.search); if (!q.has("hbv")) return; q.delete("hbv"); const s = q.toString();
   try { history.replaceState(history.state, "", location.pathname + (s ? "?" + s : "") + location.hash); } catch (e) {} })();
