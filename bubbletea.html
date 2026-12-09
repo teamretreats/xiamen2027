@@ -37,6 +37,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:6px 0 0;color:#fff}
 .big{font-size:64px;line-height:1;text-align:center;margin:4px 0 10px}
 .hero{text-align:center;margin:4px 0 12px}
+.res-art{width:130px!important}
 .hero-art{width:150px;height:auto;animation:bob 2.6s ease-in-out infinite;overflow:visible}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.hero-art{animation:none}}
@@ -156,7 +157,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 
   <!-- Result -->
   <section id="result" class="card hide">
-    <div class="big" id="rE"></div>
+    <div class="hero" id="rE"></div>
     <p class="res-k">Your bubble tea personality</p>
     <p class="res-n" id="rN"></p>
     <p class="res-l" id="rL"></p>
@@ -229,6 +230,88 @@ const RESULTS = {
   CK: { e:"🧀☕", n:"Café Hopper", l:"You judge a place by its vibe and its cup.",
         x:{ items:[["Cheese & cocoa ice","奶酪可可冰","nǎi lào kě kě bīng"]], atEn:"CUIDA", note:"No coffee here, but cocoa and cheese foam get you close!" }, o:["san","shao"] }
 };
+
+
+// ---------- Hand-drawn cup for each result (same style as the first page) ----------
+// liq = drink colour · top = [colour, height] foam/cream layer · bits = [type, colour, count] · garnish on the rim · ice cubes · straw colour
+const CUPS = {
+  T:  { liq:"#d9a441", straw:"#7cb342", bits:[["leaf","#6a9b3a",3]] },
+  H:  { liq:"#b79acb", straw:"#f06a8a", top:["#efe2f5",10], bits:[["pearl","#3a2418",8],["blob","#8e6aa8",3]] },
+  F:  { liq:"#e8d36a", straw:"#f6b65c", bits:[["olive","#8db255",3]], garnish:"star" },
+  C:  { liq:"#b07a4a", straw:"#f6b65c", top:["#fff3dc",26,"#c98a3e"], ice:true },
+  K:  { liq:"#8c3b2a", straw:"#14324a" },
+  TH: { liq:"#d9b25a", straw:"#7cb342", bits:[["seed","#fbf6e6",6]] },
+  TF: { liq:"#ee9a92", straw:"#e2667a", bits:[["berry","#c0392b",5]], garnish:"flower" },
+  TC: { liq:"#e2c49a", straw:"#f6b65c", top:["#e0a352",13] },
+  TK: { liq:"#a8641f", straw:"#6b4226", bits:[["leaf","#5c8a32",2]] },
+  HF: { liq:"#f6b65c", straw:"#f08a4b", bits:[["sago","#fffaf0",16],["cube","#f08a4b",3]] },
+  HC: { liq:"#7a3b22", straw:"#f06a8a", top:["#fff3dc",22], bits:[["pearl","#2b1d16",8]] },
+  HK: { liq:"#c98f5e", straw:"#f06a8a", bits:[["pearl","#3a2418",9]] },
+  FC: { liq:"#e9a1a8", straw:"#e2667a", top:["#ffffff",28] },
+  FK: { liq:"#f07a7a", straw:"#f6b65c", bits:[["cube","#d63c4a",3]], garnish:"lemon", ice:true },
+  CK: { liq:"#6b4226", straw:"#14324a", top:["#fff3dc",20], ice:true }
+};
+
+function cupSVG(c){
+  const ink = "#2b1d16";
+  const dark = (h => { const n = parseInt(h.slice(1),16); return ((n>>16)*0.3 + ((n>>8)&255)*0.59 + (n&255)*0.11) < 120; })(c.liq);
+  const face = dark ? "#fff7ea" : ink;
+  const cup = "M42 104 L158 104 L144 226 Q143 232 136 232 L64 232 Q57 232 56 226 Z";
+  let rnd = 7; const r = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;   // fixed "random" so each cup always looks the same
+  let inside = "";
+  const topH = c.top ? c.top[1] : 0;
+  (c.bits || []).forEach(([type, col, n]) => {
+    for (let i = 0; i < n; i++) {
+      if (type === "pearl") { const row = i < 5 ? 0 : 1, cx = 66 + (i % 5) * 17 + row * 8 + r()*3, cy = 218 - row * 17;
+        inside += `<circle cx="${cx}" cy="${cy}" r="9.5" fill="${col}" stroke="${ink}" stroke-width="3"/><circle cx="${cx-3}" cy="${cy-3}" r="2.6" fill="#fff" opacity=".7"/>`; }
+      else if (type === "sago") inside += `<circle cx="${60 + r()*80}" cy="${140 + r()*85}" r="3.6" fill="${col}" opacity=".95"/>`;
+      else if (type === "seed") { const x = 62 + r()*74, y = 150 + r()*70;
+        inside += `<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="${col}" stroke="${ink}" stroke-width="2.5" opacity=".9"/>`; }
+      else if (type === "cube") { const x = 60 + r()*70, y = 165 + r()*45;
+        inside += `<rect x="${x}" y="${y}" width="17" height="17" rx="4" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${r()*40-20} ${x+8} ${y+8})"/>`; }
+      else if (type === "leaf") { const x = 64 + r()*68, y = 150 + r()*60;
+        inside += `<ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${r()*80-40} ${x} ${y})"/>`; }
+      else if (type === "olive") { const x = 64 + r()*68, y = 160 + r()*55;
+        inside += `<ellipse cx="${x}" cy="${y}" rx="9" ry="7" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`; }
+      else if (type === "berry") inside += `<circle cx="${62 + r()*76}" cy="${150 + r()*70}" r="5" fill="${col}" stroke="${ink}" stroke-width="2"/>`;
+      else if (type === "blob") { const x = 62 + r()*70, y = 170 + r()*40;
+        inside += `<path d="M${x} ${y} q8 -10 18 -2 q8 8 -2 14 q-12 6 -16 -4 z" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`; }
+    }
+  });
+  if (c.ice) for (let i = 0; i < 3; i++) { const x = 58 + i*30 + r()*8, y = 112 + topH + r()*14;
+    inside += `<rect x="${x}" y="${y}" width="22" height="22" rx="5" fill="#ffffff" fill-opacity=".55" stroke="#ffffff" stroke-width="2" transform="rotate(${r()*30-15} ${x+11} ${y+11})"/>`; }
+  let top = "";
+  if (c.top) {
+    const y = 104 + topH;
+    top = `<path d="M40 100 L160 100 L160 ${y} Q130 ${y+10} 100 ${y} Q70 ${y-10} 40 ${y+2} Z" fill="${c.top[0]}"/>`;
+    if (c.top[2]) top += `<path d="M58 ${y-8} Q72 ${y+2} 86 ${y-8} T114 ${y-8} T142 ${y-8}" stroke="${c.top[2]}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  }
+  let garnish = "";
+  if (c.garnish === "lemon") garnish = `<g transform="translate(150 96)"><circle r="19" fill="#ffe066" stroke="${ink}" stroke-width="4"/><circle r="12" fill="#fff4b0"/><path d="M0 -12 V12 M-12 0 H12 M-8.5 -8.5 L8.5 8.5 M8.5 -8.5 L-8.5 8.5" stroke="#f6c945" stroke-width="2.5"/></g>`;
+  if (c.garnish === "star")  garnish = `<path transform="translate(152 94)" d="M0 -20 L6 -7 L20 -6 L9 3 L12 17 L0 10 L-12 17 L-9 3 L-20 -6 L-6 -7 Z" fill="#f2df5b" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`;
+  if (c.garnish === "flower") { let p = ""; for (let i = 0; i < 5; i++) p += `<ellipse cx="0" cy="-10" rx="7" ry="10" fill="#fff" stroke="${ink}" stroke-width="3" transform="rotate(${i*72})"/>`;
+    garnish = `<g transform="translate(152 96)">${p}<circle r="5" fill="#f6b65c" stroke="${ink}" stroke-width="2.5"/></g>`; }
+  return `<svg class="hero-art res-art" viewBox="0 0 200 240" role="img" aria-label="Drawing of your drink">
+    <defs><clipPath id="cupClip"><path d="${cup}"/></clipPath></defs>
+    <g stroke="${ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M112 4 L134 6 L118 92 L98 90 Z" fill="${c.straw}"/>
+      <path d="M44 92 Q100 26 156 92 Z" fill="#eaf6ff" fill-opacity=".9"/>
+    </g>
+    <path d="M70 72 Q88 54 110 52" stroke="#fff" stroke-width="5" fill="none" opacity=".9" stroke-linecap="round"/>
+    <path d="${cup}" fill="${c.liq}"/>
+    <g clip-path="url(#cupClip)">${top}${inside}</g>
+    <path d="M58 140 L66 180" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".4"/>
+    <g stroke="${face}" stroke-width="4.5" stroke-linecap="round" fill="none">
+      <path d="M80 ${152+Math.max(0,topH-18)} q6 -6 12 0"/><path d="M110 ${152+Math.max(0,topH-18)} q6 -6 12 0"/>
+      <path d="M93 ${164+Math.max(0,topH-18)} q8 8 16 0"/>
+    </g>
+    <ellipse cx="74" cy="${164+Math.max(0,topH-18)}" rx="8" ry="5" fill="#f06a8a" opacity=".6"/>
+    <ellipse cx="128" cy="${164+Math.max(0,topH-18)}" rx="8" ry="5" fill="#f06a8a" opacity=".6"/>
+    <path d="${cup}" fill="none" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="34" y="88" width="132" height="16" rx="8" fill="#ffffff" stroke="${ink}" stroke-width="5"/>
+    ${garnish}
+  </svg>`;
+}
 
 const QUESTIONS = [
   { q:"It's Day 3 daytime OTOT. You're…", a:[
@@ -307,7 +390,7 @@ function finish(){
   resultKey = key;
   const r = RESULTS[key];
   $("bar").style.width = "100%";
-  $("rE").textContent = r.e; $("rN").textContent = r.n; $("rL").textContent = r.l;
+  $("rE").innerHTML = cupSVG(CUPS[key]); $("rN").textContent = r.n; $("rL").textContent = r.l;
   const x = r.x;
   $("rT").innerHTML = x.items.map(([en, zh, py]) => '<div class="ti"><div class="ten">' + en + '</div><div class="tzh">' + R(zh, py) + '</div></div>').join("") +
     (x.at ? '<div class="tat">at <span class="tzh sm">' + R(x.at[0], x.at[1]) + '</span></div>' : '') +
