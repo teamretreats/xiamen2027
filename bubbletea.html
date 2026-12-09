@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What's your bubble tea personality? 🧋</title>
+<meta name="description" content="Xiamen Retreat 2027 · a 1-minute just-for-fun quiz">
+<meta property="og:title" content="What's your bubble tea personality? 🧋">
+<meta property="og:description" content="Xiamen Retreat 2027 · a 1-minute just-for-fun quiz">
+<meta property="og:image" content="https://teamretreats.github.io/xiamen2027/img/icon-512.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14324a">
+<link rel="icon" href="img/icon-192.png">
+<style>
+:root{
+  --sea:#14324a; --sea-2:#1f4a68; --sand:#f7f1e7; --card:#fffdf9;
+  --ink:#1b2a36; --muted:#6b7a86; --line:#e6ddcf;
+  --sun:#f08a4b; --sun-2:#f6b65c; --rose:#e2667a; --ok:#2f8f6b;
+  --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
+  background:linear-gradient(180deg,#14324a 0%,#2b4f73 30%,#c9677a 62%,#f08a4b 100%) fixed;
+  -webkit-font-smoothing:antialiased;padding:calc(18px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+.top{color:#fff;text-align:center;margin:4px 0 14px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin:0}
+.card{background:var(--card);border-radius:22px;box-shadow:0 18px 40px rgba(20,50,74,.28);padding:24px 20px}
+h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:6px 0 0;color:#fff}
+.big{font-size:64px;line-height:1;text-align:center;margin:4px 0 10px}
+.lead{text-align:center;color:var(--muted);margin:0 0 20px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;font-weight:600;font-size:17px;
+  background:linear-gradient(90deg,var(--sun),var(--rose));color:#fff;box-shadow:0 8px 18px rgba(226,102,122,.35)}
+.btn.ghost{background:transparent;color:var(--sea);box-shadow:none;border:1.5px solid var(--line);margin-top:10px}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:0 0 6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--sun-2),var(--sun));transition:width .3s}
+.qn{font-size:13px;color:var(--muted);margin:0 0 10px}
+.q{font-family:var(--serif);font-size:22px;line-height:1.3;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+  border-radius:16px;padding:13px 14px;margin:0 0 10px;color:var(--ink);font-size:16px;transition:transform .08s,border-color .15s,background .15s}
+.opt:active{transform:scale(.98)}
+.opt.on{border-color:var(--sun);background:#fff4ec}
+.opt .e{font-size:24px;flex:0 0 30px;text-align:center}
+.back{background:none;border:0;color:var(--muted);font-size:14px;padding:6px 0;margin-top:4px}
+.res-k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0}
+.res-n{font-family:var(--serif);font-size:30px;line-height:1.15;text-align:center;margin:4px 0 10px;color:var(--sea)}
+.res-l{text-align:center;margin:0 0 18px;font-size:17px}
+.box{border-radius:16px;background:var(--sand);padding:13px 15px;margin:0 0 10px}
+.box b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-bottom:3px}
+.cheat{border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;margin:14px 0 16px;font-size:14px}
+.cheat b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cheat p{margin:3px 0}
+.share{text-align:center;font-weight:600;margin:0 0 14px}
+.foot{color:#fff;opacity:.85;text-align:center;font-size:12px;margin:16px 0 0}
+.hide{display:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--sea);color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <p class="eyebrow">Xiamen Retreat 2027</p>
+    <h1 id="title">Bubble Tea Personality</h1>
+  </div>
+
+  <!-- Intro -->
+  <section id="intro" class="card">
+    <div class="big">🧋</div>
+    <p class="lead">6 quick questions. 1 minute. 100% just for fun.<br>Find out which Xiamen drink you were born for!</p>
+    <button class="btn" id="start">Start the quiz</button>
+  </section>
+
+  <!-- Question -->
+  <section id="quiz" class="card hide">
+    <div class="prog"><i id="bar"></i></div>
+    <p class="qn" id="qn"></p>
+    <p class="q" id="q"></p>
+    <div id="opts"></div>
+    <button class="back" id="back">← Back</button>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="card hide">
+    <div class="big" id="rE"></div>
+    <p class="res-k">I'm a…</p>
+    <p class="res-n" id="rN"></p>
+    <p class="res-l" id="rL"></p>
+    <div class="box"><b>Try in Xiamen</b><span id="rT"></span></div>
+    <div class="box"><b>Order it</b><span id="rO"></span></div>
+    <div class="cheat">
+      <b>Bubble tea cheat sheet</b>
+      <p>🍬 Sweetness: 全糖 · 七分糖 · 五分糖 · 三分糖 · 微糖 · 不另外加糖</p>
+      <p>🧊 Ice: 正常冰 · 少冰 · 去冰 · 常温 · 热</p>
+    </div>
+    <p class="share">📸 Screenshot &amp; share your result in the group!</p>
+    <button class="btn" id="shareBtn">Share my result</button>
+    <button class="btn ghost" id="again">Take it again</button>
+  </section>
+
+  <p class="foot">Just for fun · nothing you tap is saved or sent anywhere</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Personalities: T = Tea Purist, H = Topping Hoarder, F = Fruit Fanatic, C = Cheese Foam Royalty, K = Loyal Kopi Drinker
+const RESULTS = {
+  T: { e:"🍵", n:"Tea Purist",
+       l:"You like your tea like your life: real, no shortcuts. Fujian is your homeland of tea.",
+       t:"An oolong or Tieguanyin fresh milk tea at 一树一叶",
+       o:"三分糖 · 少冰" },
+  H: { e:"🧋", n:"Topping Hoarder",
+       l:"Why choose one when you can have everything? Your cup is a full meal.",
+       t:"Minnan toppings you won't find in SG: 海石花 (seaweed jelly), 仙草, even 四果汤 in a cup",
+       o:"五分糖 · 正常冰" },
+  F: { e:"🍉", n:"Fruit Fanatic",
+       l:"Sunny, bubbly and always refreshing, just like your drinks.",
+       t:"西瓜海石花 (watermelon with seaweed jelly) at 一树一叶",
+       o:"七分糖 · 少冰" },
+  C: { e:"🧀", n:"Cheese Foam Royalty",
+       l:"Extra, aesthetic and worth every calorie. Your drink must look as good as it tastes.",
+       t:"焦糖奶盖碎碎冰 at 茶满芳庭: crème brûlée foam on buffalo-milk tea crushed ice, in a Minnan bamboo cup sleeve",
+       o:"微糖 (the foam is already sweet!)" },
+  K: { e:"☕", n:"Loyal Kopi Drinker",
+       l:"Bubble tea? You're here for the caffeine and the company.",
+       t:"Shapowei's café street (last week's answer!), or be brave at CUIDA, whose name is Hokkien for \"thirsty\" (喙焦)",
+       o:"不另外加糖 · 热" }
+};
+
+const QUESTIONS = [
+  { q:"It's Day 3 daytime OTOT. You're…", a:[
+    ["🍃","Strolling a quiet temple garden","T"], ["🍢","Eating down every snack lane","H"],
+    ["🏝️","Island and beach vibes","F"], ["📸","Hunting the most aesthetic café","C"],
+    ["☕","Finding proper coffee first, then we talk","K"] ]},
+  { q:"Pick a Xiamen eat:", a:[
+    ["🥜","Peanut soup, simple and soothing","T"], ["🍜","Sha cha noodles with ALL the toppings","H"],
+    ["🍍","Fresh fruit from the market","F"], ["🍳","Oyster omelette, crispy and rich","C"],
+    ["☕","Whatever goes with kopi and you tiao","K"] ]},
+  { q:"Your camera roll is mostly…", a:[
+    ["🌅","Scenery and sunsets","T"], ["🍱","Food. Just food.","H"],
+    ["🌸","Colourful flowers and outfits","F"], ["🤳","Perfectly angled selfies","C"],
+    ["😅","Screenshots of work chats","K"] ]},
+  { q:"At a group dinner, you're the one who…", a:[
+    ["🫖","Pours tea for everyone","T"], ["🙋","Orders \"one more dish\"","H"],
+    ["🎉","Keeps the table laughing","F"], ["📸","Makes sure we get the group photo","C"],
+    ["☕","Is already planning tomorrow's breakfast","K"] ]},
+  { q:"Pick a superpower for the trip:", a:[
+    ["🗣️","Speak perfect Hokkien","T"], ["🍽️","A bottomless stomach","H"],
+    ["⚡","Endless energy","F"], ["✨","Always photogenic","C"],
+    ["😴","Stay awake through every activity","K"] ]},
+  { q:"How sweet is your life?", a:[
+    ["🍃","0%, keep it real","T"], ["🧋","50%, balanced, but extra toppings","H"],
+    ["🌞","70%, sunny side up","F"], ["👑","100%, treat yourself","C"],
+    ["☕","Kopi O kosong, thanks","K"] ]}
+];
+
+const $ = id => document.getElementById(id);
+let answers = [], order = [], cur = 0, resultKey = null;
+
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function show(id){ ["intro","quiz","result"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo(0,0); }
+
+function start(){
+  answers = []; cur = 0;
+  order = QUESTIONS.map(q => shuffle(q.a));   // options in a new order each time, so no position gives the answer away
+  show("quiz"); renderQ();
+}
+
+function renderQ(){
+  const q = QUESTIONS[cur];
+  $("bar").style.width = (cur / QUESTIONS.length * 100) + "%";
+  $("qn").textContent = "Question " + (cur + 1) + " of " + QUESTIONS.length;
+  $("q").textContent = q.q;
+  $("back").classList.toggle("hide", cur === 0);
+  const box = $("opts"); box.innerHTML = "";
+  order[cur].forEach(([e, text, key]) => {
+    const b = document.createElement("button");
+    b.className = "opt" + (answers[cur] === key ? " on" : "");
+    b.innerHTML = '<span class="e"></span><span></span>';
+    b.children[0].textContent = e; b.children[1].textContent = text;
+    b.onclick = () => pick(key, b);
+    box.appendChild(b);
+  });
+}
+
+function pick(key, btn){
+  answers[cur] = key;
+  [...$("opts").children].forEach(c => c.classList.remove("on"));
+  btn.classList.add("on");
+  setTimeout(() => { if (cur < QUESTIONS.length - 1) { cur++; renderQ(); } else finish(); }, 220);
+}
+
+function finish(){
+  const score = { T:0, H:0, F:0, C:0, K:0 };
+  answers.forEach(k => score[k]++);
+  const best = Math.max(...Object.values(score));
+  const tied = Object.keys(score).filter(k => score[k] === best);
+  // Tie: the last question decides; if that pick isn't among the tied, go back through earlier answers
+  let key = tied[0];
+  for (let i = answers.length - 1; i >= 0; i--) { if (tied.includes(answers[i])) { key = answers[i]; break; } }
+  resultKey = key;
+  const r = RESULTS[key];
+  $("bar").style.width = "100%";
+  $("rE").textContent = r.e; $("rN").textContent = r.n; $("rL").textContent = r.l;
+  $("rT").textContent = r.t; $("rO").textContent = r.o;
+  show("result");
+}
+
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); }
+
+async function share(){
+  const r = RESULTS[resultKey];
+  const text = "I'm a " + r.n + " " + r.e + "! What's your bubble tea personality? 🧋";
+  const url = location.origin + location.pathname;
+  if (navigator.share) { try { await navigator.share({ text, url }); } catch(e) {} return; }
+  try { await navigator.clipboard.writeText(text + " " + url); toast("Copied! Paste it in the group 🧋"); }
+  catch(e) { toast("Take a screenshot instead 📸"); }
+}
+
+$("start").onclick = start;
+$("again").onclick = start;
+$("back").onclick = () => { if (cur > 0) { cur--; renderQ(); } };
+$("shareBtn").onclick = share;
+</script>
+</body>
+</html>
