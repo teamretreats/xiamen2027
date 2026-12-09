@@ -13,7 +13,7 @@
 <link rel="icon" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap&text=%E4%B8%80%E4%B8%83%E4%B8%89%E4%B9%8C%E4%BA%94%E4%BB%99%E5%85%A8%E5%86%B0%E5%88%86%E5%8A%A0%E5%8E%BB%E5%8F%B6%E5%96%99%E5%9B%9B%E5%9D%A1%E5%A5%B6%E5%AD%90%E5%B0%91%E5%B0%BE%E5%B8%B8%E5%BA%AD%E5%BD%92%E5%BE%AE%E6%97%A0%E6%97%B6%E6%9D%A1%E6%9E%9C%E6%A0%91%E6%A1%82%E6%AD%A3%E6%B0%B4%E6%B1%A4%E6%B2%99%E6%B2%B9%E6%B5%B7%E6%B7%B1%E6%B8%A9%E6%BB%A1%E7%83%AD%E7%84%A6%E7%93%9C%E7%94%9F%E7%9B%96%E7%9F%B3%E7%A2%8E%E7%B3%96%E7%BB%BF%E8%8A%B1%E8%8A%B3%E8%8C%B6%E8%8D%89%E8%A5%BF%E8%A7%82%E8%B1%86%E9%93%81%E9%9B%AA%E9%9C%9E%E9%9F%B3%E9%A1%B6%E9%A6%A5%E9%B2%9C%E9%BE%99">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap&text=%E4%B8%80%E4%B8%83%E4%B8%89%E4%B9%8C%E4%BA%94%E4%BB%99%E5%85%A8%E5%86%B0%E5%88%86%E5%8A%A0%E5%8E%BB%E5%8F%B6%E5%92%96%E5%95%A1%E5%96%99%E5%9B%9B%E5%A5%B6%E5%AD%90%E5%B0%91%E5%B8%B8%E5%BA%AD%E5%BD%92%E5%BE%AE%E6%97%A0%E6%97%B6%E6%9D%A1%E6%9E%9C%E6%A0%91%E6%A1%82%E6%AD%A3%E6%B0%B4%E6%B1%A4%E6%B2%B9%E6%B5%B7%E6%B7%B1%E6%B8%A9%E6%BB%A1%E7%83%AD%E7%84%A6%E7%93%9C%E7%94%9F%E7%9B%96%E7%9F%B3%E7%A2%8E%E7%B3%96%E7%BB%BF%E8%8A%B1%E8%8A%B3%E8%8C%B6%E8%8D%89%E8%A5%BF%E8%A7%82%E8%B1%86%E9%93%81%E9%9B%AA%E9%9C%9E%E9%9F%B3%E9%A1%B6%E9%A6%A5%E9%B2%9C%E9%BE%99">
 <style>
 :root{
   --sea:#14324a; --sea-2:#1f4a68; --sand:#f7f1e7; --card:#fffdf9;
@@ -161,7 +161,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
     <p class="res-n" id="rN"></p>
     <p class="res-l" id="rL"></p>
     <div class="box center"><b>Try in Xiamen</b><div id="rT"></div></div>
-    <div class="box center"><b>Order it</b><div class="chips" id="rO"></div><p class="note" id="rNote"></p></div>
+    <div class="box center" id="orderBox"><b>Order it</b><div class="chips" id="rO"></div><p class="note" id="rNote"></p></div>
     <div class="cheat">
       <b>Bubble tea cheat sheet</b>
       <table id="cheat"></table>
@@ -203,7 +203,8 @@ const RESULTS = {
        x:{ items:[["Caramel cheese-foam crushed ice","焦糖奶盖碎碎冰","jiāo táng nǎi gài suì suì bīng"]], at:["茶满芳庭","chá mǎn fāng tíng"],
            note:"Crème brûlée foam on buffalo-milk tea, in a Minnan bamboo cup sleeve" }, o:["wei"], tip:"The foam is already sweet!" },
   K: { e:"☕", n:"Loyal Kopi Drinker", l:"Bubble tea? You're here for the caffeine and the company.",
-       x:{ items:[["CUIDA","喙焦","chhùi ta"]], note:"Its name is Hokkien for \"thirsty\". Even kopi lovers deserve one bubble tea!" }, o:["bu","re"] },
+       x:{ items:[["Hot milk tea","奶茶","nǎi chá"]], atEn:"CUIDA",
+           note:"Its name is Hokkien for \"thirsty\" " + Z("喙焦","chhùi ta") + ". Even kopi lovers deserve one bubble tea!" }, o:["bu","re"] },
 
   // Mixes: when two personalities are close, you get both
   TH: { e:"🍵🧋", n:"Old-Soul Snacker", l:"You respect tradition, but never say no to extras.",
@@ -219,13 +220,13 @@ const RESULTS = {
   HC: { e:"🧋🧀", n:"The Maximalist", l:"Pearls? Yes. Foam? Also yes. More is more.",
         x:{ items:[["Add cheese foam","加奶盖","jiā nǎi gài"]], note:"Say it with any drink you order!" }, o:["wu","shao"] },
   HK: { e:"🧋☕", n:"Breakfast Champion", l:"You plan your whole day around meals.",
-        x:{ items:[["Peanut soup","花生汤","huā shēng tāng"],["With you tiao","油条","yóu tiáo"]], note:"In the morning. Bubble tea after lunch!" }, o:["wu","re"] },
+        x:{ items:[["Peanut soup","花生汤","huā shēng tāng"],["With you tiao","油条","yóu tiáo"]], note:"For breakfast, then bubble tea after lunch!" }, o:[] },
   FC: { e:"🍉🧀", n:"The Influencer", l:"Bright colours, perfect angles, zero regrets.",
         x:{ items:[["Snow-top tea with nut crumble","归霞雪时","guī xiá xuě shí"]], at:["茶满芳庭","chá mǎn fāng tíng"] }, o:["san","shao"] },
   FK: { e:"🍉☕", n:"Sunshine Hustler", l:"Endless energy, always on the go.",
         x:{ items:[["Iced fruit tea","水果茶","shuǐ guǒ chá"]], note:"To power through Day 3 OTOT" }, o:["qi","shao"] },
   CK: { e:"🧀☕", n:"Café Hopper", l:"You judge a place by its vibe and its coffee.",
-        x:{ items:[["Café hopping at Shapowei","沙坡尾","shā pō wěi"]], note:"Last week's answer!" }, o:["bu","re"] }
+        x:{ items:[["Cheese-foam coffee","奶盖咖啡","nǎi gài kā fēi"]], note:"Café-hop and find the best one!" }, o:["san","re"] }
 };
 
 const QUESTIONS = [
@@ -309,9 +310,11 @@ function finish(){
   const x = r.x;
   $("rT").innerHTML = x.items.map(([en, zh, py]) => '<div class="ti"><div class="ten">' + en + '</div><div class="tzh">' + R(zh, py) + '</div></div>').join("") +
     (x.at ? '<div class="tat">at <span class="tzh sm">' + R(x.at[0], x.at[1]) + '</span></div>' : '') +
+    (x.atEn ? '<div class="tat">at <b class="ten">' + x.atEn + '</b></div>' : '') +
     (x.note ? '<p class="tnote">' + x.note + '</p>' : '');
   $("rO").innerHTML = r.o.map(k => '<span class="chip"><span class="c">' + R(G[k][0], G[k][1]) + '</span><span class="en">' + G[k][2] + '</span></span>').join("");
   $("rNote").textContent = r.tip || "";
+  $("orderBox").classList.toggle("hide", !r.o.length);
   show("result");
 }
 
