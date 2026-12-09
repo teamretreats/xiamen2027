@@ -141,7 +141,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
   <!-- Result -->
   <section id="result" class="card hide">
     <div class="big" id="rE"></div>
-    <p class="res-k">I'm a…</p>
+    <p class="res-k">Your bubble tea personality</p>
     <p class="res-n" id="rN"></p>
     <p class="res-l" id="rL"></p>
     <div class="box"><b>Try in Xiamen</b><span id="rT"></span></div>
@@ -309,7 +309,7 @@ function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add(
 
 async function share(){
   const r = RESULTS[resultKey];
-  const text = "I'm a " + r.n + " " + r.e + "! What's your bubble tea personality? 🧋";
+  const text = "My bubble tea personality: " + r.n + " " + r.e + "! What's yours? 🧋";
   const url = location.origin + location.pathname;
   if (navigator.share) { try { await navigator.share({ text, url }); } catch(e) {} return; }
   try { await navigator.clipboard.writeText(text + " " + url); toast("Copied! Paste it in the group 🧋"); }
