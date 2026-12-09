@@ -258,27 +258,29 @@ function cupSVG(c){
   const face = dark ? "#fff7ea" : ink;
   const cup = "M42 104 L158 104 L144 226 Q143 232 136 232 L64 232 Q57 232 56 226 Z";
   let rnd = 7; const r = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;   // fixed "random" so each cup always looks the same
+  const low = () => 184 + r()*34;   // toppings stay below the face
+  const free = () => { for (let k = 0; k < 40; k++) { const x = 60 + r()*80, y = 120 + r()*104; if (!(x > 62 && x < 140 && y > 138 && y < 180)) return [x, y]; } return [70, 210]; };
   let inside = "";
   const topH = c.top ? c.top[1] : 0;
   (c.bits || []).forEach(([type, col, n]) => {
     for (let i = 0; i < n; i++) {
       if (type === "pearl") { const row = i < 5 ? 0 : 1, cx = 66 + (i % 5) * 17 + row * 8 + r()*3, cy = 218 - row * 17;
         inside += `<circle cx="${cx}" cy="${cy}" r="9.5" fill="${col}" stroke="${ink}" stroke-width="3"/><circle cx="${cx-3}" cy="${cy-3}" r="2.6" fill="#fff" opacity=".7"/>`; }
-      else if (type === "sago") inside += `<circle cx="${60 + r()*80}" cy="${140 + r()*85}" r="3.6" fill="${col}" opacity=".95"/>`;
-      else if (type === "seed") { const x = 62 + r()*74, y = 150 + r()*70;
+      else if (type === "sago") { const [x, y] = free(); inside += `<circle cx="${x}" cy="${y}" r="3.6" fill="${col}" opacity=".95"/>`; }
+      else if (type === "seed") { const x = 62 + r()*74, y = low();
         inside += `<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="${col}" stroke="${ink}" stroke-width="2.5" opacity=".9"/>`; }
-      else if (type === "cube") { const x = 60 + r()*70, y = 165 + r()*45;
+      else if (type === "cube") { const x = 60 + r()*70, y = low() - 8;
         inside += `<rect x="${x}" y="${y}" width="17" height="17" rx="4" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${r()*40-20} ${x+8} ${y+8})"/>`; }
-      else if (type === "leaf") { const x = 64 + r()*68, y = 150 + r()*60;
+      else if (type === "leaf") { const x = 64 + r()*68, y = low();
         inside += `<ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${r()*80-40} ${x} ${y})"/>`; }
-      else if (type === "olive") { const x = 64 + r()*68, y = 160 + r()*55;
+      else if (type === "olive") { const x = 64 + r()*68, y = low();
         inside += `<ellipse cx="${x}" cy="${y}" rx="9" ry="7" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`; }
-      else if (type === "berry") inside += `<circle cx="${62 + r()*76}" cy="${150 + r()*70}" r="5" fill="${col}" stroke="${ink}" stroke-width="2"/>`;
-      else if (type === "blob") { const x = 62 + r()*70, y = 170 + r()*40;
+      else if (type === "berry") inside += `<circle cx="${62 + r()*76}" cy="${low()}" r="5" fill="${col}" stroke="${ink}" stroke-width="2"/>`;
+      else if (type === "blob") { const x = 62 + r()*70, y = low() - 6;
         inside += `<path d="M${x} ${y} q8 -10 18 -2 q8 8 -2 14 q-12 6 -16 -4 z" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`; }
     }
   });
-  if (c.ice) for (let i = 0; i < 3; i++) { const x = 58 + i*30 + r()*8, y = 112 + topH + r()*14;
+  if (c.ice) for (let i = 0; i < 3; i++) { const x = 60 + i*28 + r()*6, y = 180 + (i % 2) * 14 + r()*6;
     inside += `<rect x="${x}" y="${y}" width="22" height="22" rx="5" fill="#ffffff" fill-opacity=".55" stroke="#ffffff" stroke-width="2" transform="rotate(${r()*30-15} ${x+11} ${y+11})"/>`; }
   let top = "";
   if (c.top) {
