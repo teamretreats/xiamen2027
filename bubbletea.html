@@ -236,7 +236,7 @@ const RESULTS = {
 // liq = drink colour · top = [colour, height] foam/cream layer · bits = [type, colour, count] · garnish on the rim · ice cubes · straw colour
 const CUPS = {
   T:  { liq:"#d9a441", straw:"#7cb342", bits:[["leaf","#6a9b3a",3]] },
-  H:  { liq:"#b79acb", straw:"#f06a8a", top:["#efe2f5",10], bits:[["pearl","#3a2418",8],["blob","#8e6aa8",3]] },
+  H:  { liq:"#b79acb", straw:"#f06a8a", top:["#efe2f5",10], bits:[["pearl","#3a2418",4],["blob","#8e6aa8",3]] },
   F:  { liq:"#e8d36a", straw:"#f6b65c", bits:[["olive","#8db255",3]], garnish:"star" },
   C:  { liq:"#b07a4a", straw:"#f6b65c", top:["#fff3dc",26,"#c98a3e"], ice:true },
   K:  { liq:"#8c3b2a", straw:"#14324a" },
@@ -271,7 +271,7 @@ function cupSVG(c){
     for (let k = 0; k < 400; k++) { const x = 60 + r()*80, y = 108 + topH + r()*(30 - Math.min(topH, 24)); if (y - R > 104 + topH && fits(x, y, R)) return [x, y]; }
     return null;   // no room: skip this one rather than overlap
   };
-  const SIZE = { pearl:10, sago:4.5, seed:10.5, cube:13, leaf:12, olive:10.5, berry:6.5, blob:13, ice:16 };
+  const SIZE = { pearl:10, sago:4.5, seed:10.5, cube:11.5, leaf:12, olive:10.5, berry:6.5, blob:10.5, ice:11.5 };
   let inside = "";
   const bits = (c.bits || []).slice();
   const pearls = bits.find(b => b[0] === "pearl");
@@ -289,12 +289,12 @@ function cupSVG(c){
     const [x, y] = at; placed.push({ x, y, R, type }); const rot = r()*60 - 30;
     if (type === "sago")  inside += `<circle cx="${x}" cy="${y}" r="3.6" fill="${col}"/>`;
     if (type === "seed")  inside += `<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`;
-    if (type === "cube")  inside += `<rect x="${x-8.5}" y="${y-8.5}" width="17" height="17" rx="4" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${rot} ${x} ${y})"/>`;
+    if (type === "cube")  inside += `<rect x="${x-7.5}" y="${y-7.5}" width="15" height="15" rx="4" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${rot} ${x} ${y})"/>`;
     if (type === "leaf")  inside += `<ellipse cx="${x}" cy="${y}" rx="10" ry="5" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${rot} ${x} ${y})"/>`;
     if (type === "olive") inside += `<ellipse cx="${x}" cy="${y}" rx="8.5" ry="6.5" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`;
     if (type === "berry") inside += `<circle cx="${x}" cy="${y}" r="4.8" fill="${col}" stroke="${ink}" stroke-width="2"/>`;
-    if (type === "blob")  inside += `<path d="M${x-9} ${y} q8 -10 17 -2 q7 8 -2 12 q-11 5 -15 -3 z" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`;
-    if (type === "ice")   inside += `<rect x="${x-10}" y="${y-10}" width="20" height="20" rx="5" fill="#ffffff" fill-opacity=".6" stroke="#ffffff" stroke-width="2" transform="rotate(${rot/2} ${x} ${y})"/>`;
+    if (type === "blob")  inside += `<path d="M${x-7} ${y} q6 -8 13 -2 q6 6 -1 9 q-9 4 -12 -2 z" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`;
+    if (type === "ice")   inside += `<rect x="${x-8}" y="${y-8}" width="16" height="16" rx="4" fill="#ffffff" fill-opacity=".6" stroke="#ffffff" stroke-width="2" transform="rotate(${rot/2} ${x} ${y})"/>`;
   });
   cupSVG.lastPlaced = placed;   // used by the layout self-check
   let top = "";
