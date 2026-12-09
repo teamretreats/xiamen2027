@@ -195,9 +195,30 @@ const RESULTS = {
        o:["wei"], note:"The foam is already sweet!" },
   K: { e:"☕", n:"Loyal Kopi Drinker",
        l:"Bubble tea? You're here for the caffeine and the company.",
-       t:"Shapowei's café street " + Z("沙坡尾","shā pō wěi") + " (last week's answer!), or be brave at CUIDA, whose name is Hokkien for \"thirsty\" " +
-         Z("喙焦","chhùi ta") + " (Hokkien)",
-       o:["bu","re"] }
+       t:"CUIDA, whose name is Hokkien for \"thirsty\" " + Z("喙焦","chhùi ta") + " (Hokkien). Even kopi lovers deserve one bubble tea!",
+       o:["bu","re"] },
+
+  // Mixes: when two personalities are close, you get both
+  TH: { e:"🍵🧋", n:"Old-Soul Snacker", l:"You respect tradition, but never say no to extras.",
+        t:"Mung bean with seaweed jelly " + Z("绿豆海石花","lǜ dòu hǎi shí huā") + " at " + Z("一树一叶","yī shù yī yè"), o:["wu","shao"] },
+  TF: { e:"🍵🍉", n:"Garden Wanderer", l:"Fresh, floral and a little bit poetic.",
+        t:"Osmanthus tea " + Z("馥馥桂子","fù fù guì zǐ") + " at " + Z("茶满芳庭","chá mǎn fāng tíng"), o:["san","shao"] },
+  TC: { e:"🍵🧀", n:"Elegant Sipper", l:"Classy on the outside, creamy on the inside.",
+        t:"Snow-top fresh milk tea " + Z("雪顶鲜奶","xuě dǐng xiān nǎi") + " on a Tieguanyin base at " + Z("一树一叶","yī shù yī yè"), o:["san","zc"] },
+  TK: { e:"🍵☕", n:"Caffeine Scholar", l:"Strong brew, sharp mind.",
+        t:"Deep oolong " + Z("深深乌龙","shēn shēn wū lóng") + " at " + Z("茶满芳庭","chá mǎn fāng tíng"), o:["bu","re"] },
+  HF: { e:"🧋🍉", n:"Dessert Party", l:"Every cup is a celebration.",
+        t:"Four-fruit dessert soup in a cup " + Z("四果汤","sì guǒ tāng"), o:["qi","zc"] },
+  HC: { e:"🧋🧀", n:"The Maximalist", l:"Pearls? Yes. Foam? Also yes. More is more.",
+        t:"Ask for cheese foam on anything: " + Z("加奶盖","jiā nǎi gài"), o:["wu","shao"] },
+  HK: { e:"🧋☕", n:"Breakfast Champion", l:"You plan your whole day around meals.",
+        t:"Peanut soup " + Z("花生汤","huā shēng tāng") + " with you tiao " + Z("油条","yóu tiáo") + " in the morning, bubble tea after lunch", o:["wu","re"] },
+  FC: { e:"🍉🧀", n:"The Influencer", l:"Bright colours, perfect angles, zero regrets.",
+        t:"Snow-top tea with nut crumble " + Z("归霞雪时","guī xiá xuě shí") + " at " + Z("茶满芳庭","chá mǎn fāng tíng"), o:["san","shao"] },
+  FK: { e:"🍉☕", n:"Sunshine Hustler", l:"Endless energy, always on the go.",
+        t:"An iced fruit tea to power through Day 3 OTOT", o:["qi","shao"] },
+  CK: { e:"🧀☕", n:"Café Hopper", l:"You judge a place by its vibe and its coffee.",
+        t:"Café hopping along Shapowei " + Z("沙坡尾","shā pō wěi") + " (last week's answer!)", o:["bu","re"] }
 };
 
 const QUESTIONS = [
@@ -266,11 +287,14 @@ function pick(key, btn){
 function finish(){
   const score = { T:0, H:0, F:0, C:0, K:0 };
   answers.forEach(k => score[k]++);
-  const best = Math.max(...Object.values(score));
-  const tied = Object.keys(score).filter(k => score[k] === best);
-  // Tie: the last question decides; if that pick isn't among the tied, go back through earlier answers
-  let key = tied[0];
-  for (let i = answers.length - 1; i >= 0; i--) { if (tied.includes(answers[i])) { key = answers[i]; break; } }
+  // Rank by score; a tie goes to the type picked more recently
+  const last = k => answers.lastIndexOf(k);
+  const ranked = Object.keys(score).sort((a, b) => score[b] - score[a] || last(b) - last(a));
+  const [a, b] = ranked;
+  // Pure result if one type clearly leads (4+ points, or 2+ ahead); otherwise the mix of the top two
+  let key;
+  if (score[a] >= 4 || score[a] - score[b] >= 2) key = a;
+  else key = "THFCK".split("").filter(k => k === a || k === b).join("");
   resultKey = key;
   const r = RESULTS[key];
   $("bar").style.width = "100%";
