@@ -31,7 +31,10 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .card{background:var(--card);border-radius:22px;box-shadow:0 18px 40px rgba(20,50,74,.28);padding:24px 20px}
 h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:6px 0 0;color:#fff}
 .big{font-size:64px;line-height:1;text-align:center;margin:4px 0 10px}
-.big.hero{font-size:120px;margin:8px 0 14px}
+.hero{text-align:center;margin:4px 0 12px}
+.hero-art{width:150px;height:auto;animation:bob 2.6s ease-in-out infinite;overflow:visible}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art{animation:none}}
 .lead{font-size:18px}
 .lead{text-align:center;color:var(--muted);margin:0 0 20px}
 .btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;font-weight:600;font-size:17px;
@@ -85,7 +88,38 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 
   <!-- Intro -->
   <section id="intro" class="card">
-    <div class="big hero">🧋</div>
+    <div class="hero">
+      <svg class="hero-art" viewBox="0 0 200 240" role="img" aria-label="Cartoon bubble tea">
+        <g stroke="#2b1d16" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M112 4 L134 6 L118 92 L98 90 Z" fill="#f06a8a"/>
+          <path d="M117 8 L105 86" stroke="#fff" stroke-width="3" opacity=".55"/>
+          <path d="M44 92 Q100 26 156 92 Z" fill="#eaf6ff" fill-opacity=".9"/>
+          <path d="M70 72 Q88 54 110 52" stroke="#fff" stroke-width="5" fill="none" opacity=".9"/>
+          <rect x="34" y="88" width="132" height="16" rx="8" fill="#ffffff"/>
+          <path d="M42 104 L158 104 L144 226 Q143 232 136 232 L64 232 Q57 232 56 226 Z" fill="#e9b07a"/>
+          <path d="M43 104 L157 104 L154 128 Q130 138 100 128 Q72 118 46 130 Z" fill="#fff3dc"/>
+          <g fill="#3a2418">
+            <circle cx="74" cy="214" r="11"/><circle cx="98" cy="218" r="11"/><circle cx="122" cy="214" r="11"/>
+            <circle cx="86" cy="196" r="11"/><circle cx="112" cy="198" r="11"/><circle cx="134" cy="194" r="10"/><circle cx="64" cy="194" r="10"/>
+          </g>
+        </g>
+        <g fill="#fff" opacity=".75">
+          <circle cx="70" cy="210" r="3"/><circle cx="94" cy="214" r="3"/><circle cx="118" cy="210" r="3"/>
+          <circle cx="82" cy="192" r="3"/><circle cx="108" cy="194" r="3"/><circle cx="130" cy="190" r="2.6"/><circle cx="60" cy="190" r="2.6"/>
+        </g>
+        <path d="M58 140 L66 180" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".45"/>
+        <g stroke="#2b1d16" stroke-width="4.5" stroke-linecap="round" fill="none">
+          <path d="M80 152 Q86 146 92 152"/><path d="M110 152 Q116 146 122 152"/>
+          <path d="M93 164 Q101 172 109 164"/>
+        </g>
+        <ellipse cx="74" cy="164" rx="8" ry="5" fill="#f06a8a" opacity=".6"/>
+        <ellipse cx="128" cy="164" rx="8" ry="5" fill="#f06a8a" opacity=".6"/>
+        <g fill="#f6b65c" stroke="#2b1d16" stroke-width="3" stroke-linejoin="round">
+          <path d="M22 54 L27 66 L39 71 L27 76 L22 88 L17 76 L5 71 L17 66 Z"/>
+          <path d="M176 120 L180 129 L189 133 L180 137 L176 146 L172 137 L163 133 L172 129 Z"/>
+        </g>
+      </svg>
+    </div>
     <p class="lead">Find out which Xiamen drink you were born for!</p>
     <button class="btn" id="start">Start the quiz</button>
   </section>
