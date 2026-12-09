@@ -31,6 +31,8 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .card{background:var(--card);border-radius:22px;box-shadow:0 18px 40px rgba(20,50,74,.28);padding:24px 20px}
 h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:6px 0 0;color:#fff}
 .big{font-size:64px;line-height:1;text-align:center;margin:4px 0 10px}
+.big.hero{font-size:120px;margin:8px 0 14px}
+.lead{font-size:18px}
 .lead{text-align:center;color:var(--muted);margin:0 0 20px}
 .btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;font-weight:600;font-size:17px;
   background:linear-gradient(90deg,var(--sun),var(--rose));color:#fff;box-shadow:0 8px 18px rgba(226,102,122,.35)}
@@ -53,6 +55,19 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .cheat{border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;margin:14px 0 16px;font-size:14px}
 .cheat b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .cheat p{margin:3px 0}
+.zh{font-weight:600}
+.py{color:var(--muted);font-style:italic;font-size:.92em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;min-width:96px}
+.chip .c{font-size:20px;font-weight:600;display:block;line-height:1.2}
+.chip .p{font-size:12px;color:var(--muted);font-style:italic;display:block}
+.chip .en{font-size:13px;display:block}
+.note{font-size:14px;margin:6px 0 0}
+.cheat table{width:100%;border-collapse:collapse;font-size:13.5px}
+.cheat td{padding:4px 4px;border-top:1px solid var(--line);vertical-align:top}
+.cheat tr.h td{border-top:0;padding-top:8px;font-weight:600;color:var(--sea)}
+.cheat td.c{font-weight:600;white-space:nowrap}
+.cheat td.p{color:var(--muted);font-style:italic}
 .share{text-align:center;font-weight:600;margin:0 0 14px}
 .foot{color:#fff;opacity:.85;text-align:center;font-size:12px;margin:16px 0 0}
 .hide{display:none}
@@ -70,8 +85,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 
   <!-- Intro -->
   <section id="intro" class="card">
-    <div class="big">🧋</div>
-    <p class="lead">6 quick questions. 1 minute. 100% just for fun.<br>Find out which Xiamen drink you were born for!</p>
+    <div class="big hero">🧋</div>
+    <p class="lead">Find out which Xiamen drink you were born for!</p>
     <button class="btn" id="start">Start the quiz</button>
   </section>
 
@@ -91,11 +106,10 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
     <p class="res-n" id="rN"></p>
     <p class="res-l" id="rL"></p>
     <div class="box"><b>Try in Xiamen</b><span id="rT"></span></div>
-    <div class="box"><b>Order it</b><span id="rO"></span></div>
+    <div class="box"><b>Order it</b><div class="chips" id="rO"></div><p class="note" id="rNote"></p></div>
     <div class="cheat">
       <b>Bubble tea cheat sheet</b>
-      <p>🍬 Sweetness: 全糖 · 七分糖 · 五分糖 · 三分糖 · 微糖 · 不另外加糖</p>
-      <p>🧊 Ice: 正常冰 · 少冰 · 去冰 · 常温 · 热</p>
+      <table id="cheat"></table>
     </div>
     <p class="share">📸 Screenshot &amp; share your result in the group!</p>
     <button class="btn" id="shareBtn">Share my result</button>
@@ -108,27 +122,41 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 
 <script>
 // Personalities: T = Tea Purist, H = Topping Hoarder, F = Fruit Fanatic, C = Cheese Foam Royalty, K = Loyal Kopi Drinker
+// Z(): Chinese word + Hanyu Pinyin, for FCs who can't read Chinese
+const Z = (zh, py) => '<span class="zh">' + zh + '</span> <span class="py">(' + py + ')</span>';
+
+// Ordering words: [Chinese, pinyin, English]
+const G = {
+  quan:["全糖","quán táng","Full sugar"], qi:["七分糖","qī fēn táng","70% sugar"], wu:["五分糖","wǔ fēn táng","50% sugar"],
+  san:["三分糖","sān fēn táng","30% sugar"], wei:["微糖","wēi táng","A little sugar"], bu:["不另外加糖","bù lìng wài jiā táng","No added sugar"],
+  zc:["正常冰","zhèng cháng bīng","Normal ice"], shao:["少冰","shǎo bīng","Less ice"], qu:["去冰","qù bīng","No ice (still cold)"],
+  cw:["常温","cháng wēn","Room temperature"], re:["热","rè","Hot"]
+};
+
 const RESULTS = {
   T: { e:"🍵", n:"Tea Purist",
        l:"You like your tea like your life: real, no shortcuts. Fujian is your homeland of tea.",
-       t:"An oolong or Tieguanyin fresh milk tea at 一树一叶",
-       o:"三分糖 · 少冰" },
+       t:"Oolong or Tieguanyin fresh milk tea at " + Z("一树一叶","yī shù yī yè"),
+       o:["san","shao"] },
   H: { e:"🧋", n:"Topping Hoarder",
        l:"Why choose one when you can have everything? Your cup is a full meal.",
-       t:"Minnan toppings you won't find in SG: 海石花 (seaweed jelly), 仙草, even 四果汤 in a cup",
-       o:"五分糖 · 正常冰" },
+       t:"Minnan toppings you won't find in SG: seaweed jelly " + Z("海石花","hǎi shí huā") + ", grass jelly " + Z("仙草","xiān cǎo") +
+         ", even four-fruit dessert soup " + Z("四果汤","sì guǒ tāng") + " in a cup",
+       o:["wu","zc"] },
   F: { e:"🍉", n:"Fruit Fanatic",
        l:"Sunny, bubbly and always refreshing, just like your drinks.",
-       t:"西瓜海石花 (watermelon with seaweed jelly) at 一树一叶",
-       o:"七分糖 · 少冰" },
+       t:"Watermelon with seaweed jelly " + Z("西瓜海石花","xī guā hǎi shí huā") + " at " + Z("一树一叶","yī shù yī yè"),
+       o:["qi","shao"] },
   C: { e:"🧀", n:"Cheese Foam Royalty",
        l:"Extra, aesthetic and worth every calorie. Your drink must look as good as it tastes.",
-       t:"焦糖奶盖碎碎冰 at 茶满芳庭: crème brûlée foam on buffalo-milk tea crushed ice, in a Minnan bamboo cup sleeve",
-       o:"微糖 (the foam is already sweet!)" },
+       t:"Caramel cheese-foam crushed ice " + Z("焦糖奶盖碎碎冰","jiāo táng nǎi gài suì suì bīng") + " at " + Z("茶满芳庭","chá mǎn fāng tíng") +
+         ": crème brûlée foam on buffalo-milk tea, in a Minnan bamboo cup sleeve",
+       o:["wei"], note:"The foam is already sweet!" },
   K: { e:"☕", n:"Loyal Kopi Drinker",
        l:"Bubble tea? You're here for the caffeine and the company.",
-       t:"Shapowei's café street (last week's answer!), or be brave at CUIDA, whose name is Hokkien for \"thirsty\" (喙焦)",
-       o:"不另外加糖 · 热" }
+       t:"Shapowei's café street " + Z("沙坡尾","shā pō wěi") + " (last week's answer!), or be brave at CUIDA, whose name is Hokkien for \"thirsty\" " +
+         Z("喙焦","chhùi-ta, Hokkien"),
+       o:["bu","re"] }
 };
 
 const QUESTIONS = [
@@ -206,7 +234,9 @@ function finish(){
   const r = RESULTS[key];
   $("bar").style.width = "100%";
   $("rE").textContent = r.e; $("rN").textContent = r.n; $("rL").textContent = r.l;
-  $("rT").textContent = r.t; $("rO").textContent = r.o;
+  $("rT").innerHTML = r.t;
+  $("rO").innerHTML = r.o.map(k => '<span class="chip"><span class="c">' + G[k][0] + '</span><span class="p">' + G[k][1] + '</span><span class="en">' + G[k][2] + '</span></span>').join("");
+  $("rNote").textContent = r.note || "";
   show("result");
 }
 
@@ -220,6 +250,10 @@ async function share(){
   try { await navigator.clipboard.writeText(text + " " + url); toast("Copied! Paste it in the group 🧋"); }
   catch(e) { toast("Take a screenshot instead 📸"); }
 }
+
+const row = k => '<tr><td>' + G[k][2] + '</td><td class="c">' + G[k][0] + '</td><td class="p">' + G[k][1] + '</td></tr>';
+$("cheat").innerHTML = '<tr class="h"><td colspan="3">🍬 Sweetness</td></tr>' + ["quan","qi","wu","san","wei","bu"].map(row).join("") +
+                       '<tr class="h"><td colspan="3">🧊 Ice</td></tr>' + ["zc","shao","qu","cw","re"].map(row).join("");
 
 $("start").onclick = start;
 $("again").onclick = start;
