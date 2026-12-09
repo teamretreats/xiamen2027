@@ -258,30 +258,45 @@ function cupSVG(c){
   const face = dark ? "#fff7ea" : ink;
   const cup = "M42 104 L158 104 L144 226 Q143 232 136 232 L64 232 Q57 232 56 226 Z";
   let rnd = 7; const r = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;   // fixed "random" so each cup always looks the same
-  const low = () => 184 + r()*34;   // toppings stay below the face
-  const free = () => { for (let k = 0; k < 40; k++) { const x = 60 + r()*80, y = 120 + r()*104; if (!(x > 62 && x < 140 && y > 138 && y < 180)) return [x, y]; } return [70, 210]; };
-  let inside = "";
+  // Placement: every topping and ice cube gets its own spot (no overlaps), inside the cup and below the face
   const topH = c.top ? c.top[1] : 0;
-  (c.bits || []).forEach(([type, col, n]) => {
-    for (let i = 0; i < n; i++) {
-      if (type === "pearl") { const row = i < 5 ? 0 : 1, cx = 66 + (i % 5) * 17 + row * 8 + r()*3, cy = 218 - row * 17;
-        inside += `<circle cx="${cx}" cy="${cy}" r="9.5" fill="${col}" stroke="${ink}" stroke-width="3"/><circle cx="${cx-3}" cy="${cy-3}" r="2.6" fill="#fff" opacity=".7"/>`; }
-      else if (type === "sago") { const [x, y] = free(); inside += `<circle cx="${x}" cy="${y}" r="3.6" fill="${col}" opacity=".95"/>`; }
-      else if (type === "seed") { const x = 62 + r()*74, y = low();
-        inside += `<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="${col}" stroke="${ink}" stroke-width="2.5" opacity=".9"/>`; }
-      else if (type === "cube") { const x = 60 + r()*70, y = low() - 8;
-        inside += `<rect x="${x}" y="${y}" width="17" height="17" rx="4" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${r()*40-20} ${x+8} ${y+8})"/>`; }
-      else if (type === "leaf") { const x = 64 + r()*68, y = low();
-        inside += `<ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${r()*80-40} ${x} ${y})"/>`; }
-      else if (type === "olive") { const x = 64 + r()*68, y = low();
-        inside += `<ellipse cx="${x}" cy="${y}" rx="9" ry="7" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`; }
-      else if (type === "berry") inside += `<circle cx="${62 + r()*76}" cy="${low()}" r="5" fill="${col}" stroke="${ink}" stroke-width="2"/>`;
-      else if (type === "blob") { const x = 62 + r()*70, y = low() - 6;
-        inside += `<path d="M${x} ${y} q8 -10 18 -2 q8 8 -2 14 q-12 6 -16 -4 z" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`; }
-    }
+  const L = y => 42 + (y - 104) * 14 / 122 + 3, Rt = y => 158 - (y - 104) * 14 / 122 - 3;   // inner cup walls
+  const fo = Math.max(0, topH - 18);   // the face moves down when there is a thick foam layer
+  const placed = [];
+  const fits = (x, y, R) => x - R > L(y) && x + R < Rt(y) && y + R < 229 &&
+    !(y - R < 182 + fo && y + R > 136 + fo && x + R > 60 && x - R < 142) &&            // face zone
+    placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.R + R + 2);
+  const spot = R => {
+    for (let k = 0; k < 400; k++) { const x = 60 + r()*80, y = 184 + fo + r()*(44 - fo); if (fits(x, y, R)) return [x, y]; }
+    for (let k = 0; k < 400; k++) { const x = 60 + r()*80, y = 108 + topH + r()*(30 - Math.min(topH, 24)); if (y - R > 104 + topH && fits(x, y, R)) return [x, y]; }
+    return null;   // no room: skip this one rather than overlap
+  };
+  const SIZE = { pearl:10, sago:4.5, seed:10.5, cube:13, leaf:12, olive:10.5, berry:6.5, blob:13, ice:16 };
+  let inside = "";
+  const bits = (c.bits || []).slice();
+  const pearls = bits.find(b => b[0] === "pearl");
+  if (pearls) {   // pearls sit in two neat rows at the bottom
+    const slots = [[67,218],[89,218],[111,218],[133,218],[78,197],[100,197],[122,197]].slice(0, Math.min(pearls[2], 7));
+    slots.forEach(([x, y]) => { placed.push({ x, y, R: SIZE.pearl });
+      inside += `<circle cx="${x}" cy="${y}" r="8.5" fill="${pearls[1]}" stroke="${ink}" stroke-width="3"/><circle cx="${x-3}" cy="${y-3}" r="2.4" fill="#fff" opacity=".7"/>`; });
+  }
+  const items = [];
+  bits.filter(b => b[0] !== "pearl").forEach(([type, col, n]) => { for (let i = 0; i < n; i++) items.push([type, col]); });
+  if (c.ice) for (let i = 0; i < 3; i++) items.push(["ice", "#fff"]);
+  items.sort((a, b) => SIZE[b[0]] - SIZE[a[0]]);   // big pieces first
+  items.forEach(([type, col]) => {
+    const R = SIZE[type], at = spot(R); if (!at) return;
+    const [x, y] = at; placed.push({ x, y, R, type }); const rot = r()*60 - 30;
+    if (type === "sago")  inside += `<circle cx="${x}" cy="${y}" r="3.6" fill="${col}"/>`;
+    if (type === "seed")  inside += `<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`;
+    if (type === "cube")  inside += `<rect x="${x-8.5}" y="${y-8.5}" width="17" height="17" rx="4" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${rot} ${x} ${y})"/>`;
+    if (type === "leaf")  inside += `<ellipse cx="${x}" cy="${y}" rx="10" ry="5" fill="${col}" stroke="${ink}" stroke-width="2.5" transform="rotate(${rot} ${x} ${y})"/>`;
+    if (type === "olive") inside += `<ellipse cx="${x}" cy="${y}" rx="8.5" ry="6.5" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`;
+    if (type === "berry") inside += `<circle cx="${x}" cy="${y}" r="4.8" fill="${col}" stroke="${ink}" stroke-width="2"/>`;
+    if (type === "blob")  inside += `<path d="M${x-9} ${y} q8 -10 17 -2 q7 8 -2 12 q-11 5 -15 -3 z" fill="${col}" stroke="${ink}" stroke-width="2.5"/>`;
+    if (type === "ice")   inside += `<rect x="${x-10}" y="${y-10}" width="20" height="20" rx="5" fill="#ffffff" fill-opacity=".6" stroke="#ffffff" stroke-width="2" transform="rotate(${rot/2} ${x} ${y})"/>`;
   });
-  if (c.ice) for (let i = 0; i < 3; i++) { const x = 60 + i*28 + r()*6, y = 180 + (i % 2) * 14 + r()*6;
-    inside += `<rect x="${x}" y="${y}" width="22" height="22" rx="5" fill="#ffffff" fill-opacity=".55" stroke="#ffffff" stroke-width="2" transform="rotate(${r()*30-15} ${x+11} ${y+11})"/>`; }
+  cupSVG.lastPlaced = placed;   // used by the layout self-check
   let top = "";
   if (c.top) {
     const y = 104 + topH;
@@ -364,8 +379,7 @@ function renderQ(){
   order[cur].forEach(([e, text, key]) => {
     const b = document.createElement("button");
     b.className = "opt" + (answers[cur] === key ? " on" : "");
-    b.innerHTML = '<span class="e"></span><span></span>';
-    b.children[0].textContent = e; b.children[1].textContent = text;
+    b.textContent = text;
     b.onclick = () => pick(key, b);
     box.appendChild(b);
   });
