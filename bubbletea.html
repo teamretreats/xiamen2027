@@ -60,16 +60,19 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .cheat p{margin:3px 0}
 .zh{font-weight:600}
 .py{color:var(--muted);font-style:italic;font-size:.92em}
+ruby{ruby-position:over}
+rt{font-size:.62em;color:var(--muted);font-weight:400;font-style:italic;letter-spacing:0}
+.box span#rT{line-height:2.1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .chip{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;min-width:96px}
-.chip .c{font-size:20px;font-weight:600;display:block;line-height:1.2}
+.chip .c{font-size:20px;font-weight:600;display:block;line-height:1.5}
 .chip .p{font-size:12px;color:var(--muted);font-style:italic;display:block}
 .chip .en{font-size:13px;display:block}
 .note{font-size:14px;margin:6px 0 0}
 .cheat table{width:100%;border-collapse:collapse;font-size:13.5px}
 .cheat td{padding:4px 4px;border-top:1px solid var(--line);vertical-align:top}
 .cheat tr.h td{border-top:0;padding-top:8px;font-weight:600;color:var(--sea)}
-.cheat td.c{font-weight:600;white-space:nowrap}
+.cheat td.c{font-weight:600;white-space:nowrap;font-size:16px;line-height:1.9}
 .cheat td.p{color:var(--muted);font-style:italic}
 .share{text-align:center;font-weight:600;margin:0 0 14px}
 .foot{color:#fff;opacity:.85;text-align:center;font-size:12px;margin:16px 0 0}
@@ -157,7 +160,9 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 <script>
 // Personalities: T = Tea Purist, H = Topping Hoarder, F = Fruit Fanatic, C = Cheese Foam Royalty, K = Loyal Kopi Drinker
 // Z(): Chinese word + Hanyu Pinyin, for FCs who can't read Chinese
-const Z = (zh, py) => '<span class="zh">' + zh + '</span> <span class="py">(' + py + ')</span>';
+// Pinyin sits above each character (ruby): Z("一树一叶","yī shù yī yè")
+const R = (zh, py) => { const c = [...zh], p = py.split(" "); return c.map((ch, i) => "<ruby>" + ch + "<rt>" + (p[i] || "") + "</rt></ruby>").join(""); };
+const Z = (zh, py) => '<span class="zh">' + R(zh, py) + '</span>';
 
 // Ordering words: [Chinese, pinyin, English]
 const G = {
@@ -189,7 +194,7 @@ const RESULTS = {
   K: { e:"☕", n:"Loyal Kopi Drinker",
        l:"Bubble tea? You're here for the caffeine and the company.",
        t:"Shapowei's café street " + Z("沙坡尾","shā pō wěi") + " (last week's answer!), or be brave at CUIDA, whose name is Hokkien for \"thirsty\" " +
-         Z("喙焦","chhùi-ta, Hokkien"),
+         Z("喙焦","chhùi ta") + " (Hokkien)",
        o:["bu","re"] }
 };
 
@@ -269,7 +274,7 @@ function finish(){
   $("bar").style.width = "100%";
   $("rE").textContent = r.e; $("rN").textContent = r.n; $("rL").textContent = r.l;
   $("rT").innerHTML = r.t;
-  $("rO").innerHTML = r.o.map(k => '<span class="chip"><span class="c">' + G[k][0] + '</span><span class="p">' + G[k][1] + '</span><span class="en">' + G[k][2] + '</span></span>').join("");
+  $("rO").innerHTML = r.o.map(k => '<span class="chip"><span class="c">' + R(G[k][0], G[k][1]) + '</span><span class="en">' + G[k][2] + '</span></span>').join("");
   $("rNote").textContent = r.note || "";
   show("result");
 }
@@ -285,9 +290,9 @@ async function share(){
   catch(e) { toast("Take a screenshot instead 📸"); }
 }
 
-const row = k => '<tr><td>' + G[k][2] + '</td><td class="c">' + G[k][0] + '</td><td class="p">' + G[k][1] + '</td></tr>';
-$("cheat").innerHTML = '<tr class="h"><td colspan="3">🍬 Sweetness</td></tr>' + ["quan","qi","wu","san","wei","bu"].map(row).join("") +
-                       '<tr class="h"><td colspan="3">🧊 Ice</td></tr>' + ["zc","shao","qu","cw","re"].map(row).join("");
+const row = k => '<tr><td>' + G[k][2] + '</td><td class="c">' + R(G[k][0], G[k][1]) + '</td></tr>';
+$("cheat").innerHTML = '<tr class="h"><td colspan="2">🍬 Sweetness</td></tr>' + ["quan","qi","wu","san","wei","bu"].map(row).join("") +
+                       '<tr class="h"><td colspan="2">🧊 Ice</td></tr>' + ["zc","shao","qu","cw","re"].map(row).join("");
 
 $("start").onclick = start;
 $("again").onclick = start;
