@@ -11,12 +11,17 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#14324a">
 <link rel="icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap&text=%E4%B8%80%E4%B8%83%E4%B8%89%E4%B9%8C%E4%BA%94%E4%BB%99%E5%85%A8%E5%86%B0%E5%88%86%E5%8A%A0%E5%8E%BB%E5%8F%B6%E5%96%99%E5%9B%9B%E5%9D%A1%E5%A5%B6%E5%AD%90%E5%B0%91%E5%B0%BE%E5%B8%B8%E5%BA%AD%E5%BD%92%E5%BE%AE%E6%97%A0%E6%97%B6%E6%9D%A1%E6%9E%9C%E6%A0%91%E6%A1%82%E6%AD%A3%E6%B0%B4%E6%B1%A4%E6%B2%99%E6%B2%B9%E6%B5%B7%E6%B7%B1%E6%B8%A9%E6%BB%A1%E7%83%AD%E7%84%A6%E7%93%9C%E7%94%9F%E7%9B%96%E7%9F%B3%E7%A2%8E%E7%B3%96%E7%BB%BF%E8%8A%B1%E8%8A%B3%E8%8C%B6%E8%8D%89%E8%A5%BF%E8%A7%82%E8%B1%86%E9%93%81%E9%9B%AA%E9%9C%9E%E9%9F%B3%E9%A1%B6%E9%A6%A5%E9%B2%9C%E9%BE%99">
 <style>
 :root{
   --sea:#14324a; --sea-2:#1f4a68; --sand:#f7f1e7; --card:#fffdf9;
   --ink:#1b2a36; --muted:#6b7a86; --line:#e6ddcf;
   --sun:#f08a4b; --sun-2:#f6b65c; --rose:#e2667a; --ok:#2f8f6b;
   --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --zh:"ZCOOL KuaiLe","Yuanti SC","Kaiti SC","STKaiti","KaiTi",var(--zhfb);
+  --zhfb:"PingFang SC","Noto Sans SC",sans-serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -62,19 +67,25 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .py{color:var(--muted);font-style:italic;font-size:.92em}
 .rb{display:inline-flex;flex-direction:column;align-items:center;margin:0 .14em;vertical-align:bottom;line-height:1.15}
 .rb .rp{font-size:11.5px;color:var(--muted);font-weight:400;font-style:italic;white-space:nowrap}
-.rb .rc{font-weight:600}
+.rb .rc{font-weight:400;font-family:var(--zh)}
 .zh{white-space:nowrap}
-.box span#rT{line-height:1.9}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.box.center{text-align:center}
+.ti{margin:6px 0 10px}
+.ten{font-weight:700;font-size:18px;color:var(--sea);line-height:1.3}
+.tzh{font-family:var(--zh);font-size:24px;margin-top:4px;white-space:nowrap}
+.tzh.sm{font-size:19px;margin:0}
+.tat{color:var(--muted);font-size:15px;margin:2px 0 6px}
+.tnote{font-size:14.5px;color:var(--ink);margin:6px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;justify-content:center}
 .chip{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;min-width:96px}
-.chip .c{font-size:20px;font-weight:600;display:block;line-height:1.5}
+.chip .c{font-size:22px;display:block;line-height:1.5}
 .chip .p{font-size:12px;color:var(--muted);font-style:italic;display:block}
 .chip .en{font-size:13px;display:block}
 .note{font-size:14px;margin:6px 0 0}
 .cheat table{width:100%;border-collapse:collapse;font-size:13.5px}
 .cheat td{padding:4px 4px;border-top:1px solid var(--line);vertical-align:top}
 .cheat tr.h td{border-top:0;padding-top:8px;font-weight:600;color:var(--sea)}
-.cheat td.c{white-space:nowrap;font-size:16px;text-align:left}
+.cheat td.c{white-space:nowrap;font-size:18px;text-align:left}
 .cheat td.p{color:var(--muted);font-style:italic}
 .share{text-align:center;font-weight:600;margin:0 0 14px}
 .foot{color:#fff;opacity:.85;text-align:center;font-size:12px;margin:16px 0 0}
@@ -144,8 +155,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
     <p class="res-k">Your bubble tea personality</p>
     <p class="res-n" id="rN"></p>
     <p class="res-l" id="rL"></p>
-    <div class="box"><b>Try in Xiamen</b><span id="rT"></span></div>
-    <div class="box"><b>Order it</b><div class="chips" id="rO"></div><p class="note" id="rNote"></p></div>
+    <div class="box center"><b>Try in Xiamen</b><div id="rT"></div></div>
+    <div class="box center"><b>Order it</b><div class="chips" id="rO"></div><p class="note" id="rNote"></p></div>
     <div class="cheat">
       <b>Bubble tea cheat sheet</b>
       <table id="cheat"></table>
@@ -174,51 +185,42 @@ const G = {
   cw:["常温","cháng wēn","Room temperature"], re:["热","rè","Hot"]
 };
 
+// x: what to try. items = [English, Chinese, pinyin]; at = shop [Chinese, pinyin]; note = short extra line
 const RESULTS = {
-  T: { e:"🍵", n:"Tea Purist",
-       l:"You like your tea like your life: real, no shortcuts. Fujian is your homeland of tea.",
-       t:"Oolong or Tieguanyin fresh milk tea at " + Z("一树一叶","yī shù yī yè"),
-       o:["san","shao"] },
-  H: { e:"🧋", n:"Topping Hoarder",
-       l:"Why choose one when you can have everything? Your cup is a full meal.",
-       t:"Minnan toppings you won't find in SG: seaweed jelly " + Z("海石花","hǎi shí huā") + ", grass jelly " + Z("仙草","xiān cǎo") +
-         ", even four-fruit dessert soup " + Z("四果汤","sì guǒ tāng") + " in a cup",
-       o:["wu","zc"] },
-  F: { e:"🍉", n:"Fruit Fanatic",
-       l:"Sunny, bubbly and always refreshing, just like your drinks.",
-       t:"Watermelon with seaweed jelly " + Z("西瓜海石花","xī guā hǎi shí huā") + " at " + Z("一树一叶","yī shù yī yè"),
-       o:["qi","shao"] },
-  C: { e:"🧀", n:"Cheese Foam Royalty",
-       l:"Extra, aesthetic and worth every calorie. Your drink must look as good as it tastes.",
-       t:"Caramel cheese-foam crushed ice " + Z("焦糖奶盖碎碎冰","jiāo táng nǎi gài suì suì bīng") + " at " + Z("茶满芳庭","chá mǎn fāng tíng") +
-         ": crème brûlée foam on buffalo-milk tea, in a Minnan bamboo cup sleeve",
-       o:["wei"], note:"The foam is already sweet!" },
-  K: { e:"☕", n:"Loyal Kopi Drinker",
-       l:"Bubble tea? You're here for the caffeine and the company.",
-       t:"CUIDA, whose name is Hokkien for \"thirsty\" " + Z("喙焦","chhùi ta") + " (Hokkien). Even kopi lovers deserve one bubble tea!",
-       o:["bu","re"] },
+  T: { e:"🍵", n:"Tea Purist", l:"You like your tea like your life: real, no shortcuts. Fujian is your homeland of tea.",
+       x:{ items:[["Tieguanyin fresh milk tea","铁观音鲜奶茶","tiě guān yīn xiān nǎi chá"]], at:["一树一叶","yī shù yī yè"] }, o:["san","shao"] },
+  H: { e:"🧋", n:"Topping Hoarder", l:"Why choose one when you can have everything? Your cup is a full meal.",
+       x:{ items:[["Seaweed jelly","海石花","hǎi shí huā"],["Grass jelly","仙草","xiān cǎo"],["Four-fruit dessert soup, in a cup","四果汤","sì guǒ tāng"]],
+           note:"Minnan toppings you won't find in SG" }, o:["wu","zc"] },
+  F: { e:"🍉", n:"Fruit Fanatic", l:"Sunny, bubbly and always refreshing, just like your drinks.",
+       x:{ items:[["Watermelon with seaweed jelly","西瓜海石花","xī guā hǎi shí huā"]], at:["一树一叶","yī shù yī yè"] }, o:["qi","shao"] },
+  C: { e:"🧀", n:"Cheese Foam Royalty", l:"Extra, aesthetic and worth every calorie. Your drink must look as good as it tastes.",
+       x:{ items:[["Caramel cheese-foam crushed ice","焦糖奶盖碎碎冰","jiāo táng nǎi gài suì suì bīng"]], at:["茶满芳庭","chá mǎn fāng tíng"],
+           note:"Crème brûlée foam on buffalo-milk tea, in a Minnan bamboo cup sleeve" }, o:["wei"], tip:"The foam is already sweet!" },
+  K: { e:"☕", n:"Loyal Kopi Drinker", l:"Bubble tea? You're here for the caffeine and the company.",
+       x:{ items:[["CUIDA","喙焦","chhùi ta"]], note:"Its name is Hokkien for \"thirsty\". Even kopi lovers deserve one bubble tea!" }, o:["bu","re"] },
 
   // Mixes: when two personalities are close, you get both
   TH: { e:"🍵🧋", n:"Old-Soul Snacker", l:"You respect tradition, but never say no to extras.",
-        t:"Mung bean with seaweed jelly " + Z("绿豆海石花","lǜ dòu hǎi shí huā") + " at " + Z("一树一叶","yī shù yī yè"), o:["wu","shao"] },
+        x:{ items:[["Mung bean with seaweed jelly","绿豆海石花","lǜ dòu hǎi shí huā"]], at:["一树一叶","yī shù yī yè"] }, o:["wu","shao"] },
   TF: { e:"🍵🍉", n:"Garden Wanderer", l:"Fresh, floral and a little bit poetic.",
-        t:"Osmanthus tea " + Z("馥馥桂子","fù fù guì zǐ") + " at " + Z("茶满芳庭","chá mǎn fāng tíng"), o:["san","shao"] },
+        x:{ items:[["Osmanthus tea","馥馥桂子","fù fù guì zǐ"]], at:["茶满芳庭","chá mǎn fāng tíng"] }, o:["san","shao"] },
   TC: { e:"🍵🧀", n:"Elegant Sipper", l:"Classy on the outside, creamy on the inside.",
-        t:"Snow-top fresh milk tea " + Z("雪顶鲜奶","xuě dǐng xiān nǎi") + " on a Tieguanyin base at " + Z("一树一叶","yī shù yī yè"), o:["san","zc"] },
+        x:{ items:[["Snow-top fresh milk tea","雪顶鲜奶","xuě dǐng xiān nǎi"]], at:["一树一叶","yī shù yī yè"], note:"Pick the Tieguanyin tea base" }, o:["san","zc"] },
   TK: { e:"🍵☕", n:"Caffeine Scholar", l:"Strong brew, sharp mind.",
-        t:"Deep oolong " + Z("深深乌龙","shēn shēn wū lóng") + " at " + Z("茶满芳庭","chá mǎn fāng tíng"), o:["bu","re"] },
+        x:{ items:[["Deep oolong","深深乌龙","shēn shēn wū lóng"]], at:["茶满芳庭","chá mǎn fāng tíng"] }, o:["bu","re"] },
   HF: { e:"🧋🍉", n:"Dessert Party", l:"Every cup is a celebration.",
-        t:"Four-fruit dessert soup in a cup " + Z("四果汤","sì guǒ tāng"), o:["qi","zc"] },
+        x:{ items:[["Four-fruit dessert soup, in a cup","四果汤","sì guǒ tāng"]] }, o:["qi","zc"] },
   HC: { e:"🧋🧀", n:"The Maximalist", l:"Pearls? Yes. Foam? Also yes. More is more.",
-        t:"Ask for cheese foam on anything: " + Z("加奶盖","jiā nǎi gài"), o:["wu","shao"] },
+        x:{ items:[["Add cheese foam","加奶盖","jiā nǎi gài"]], note:"Say it with any drink you order!" }, o:["wu","shao"] },
   HK: { e:"🧋☕", n:"Breakfast Champion", l:"You plan your whole day around meals.",
-        t:"Peanut soup " + Z("花生汤","huā shēng tāng") + " with you tiao " + Z("油条","yóu tiáo") + " in the morning, bubble tea after lunch", o:["wu","re"] },
+        x:{ items:[["Peanut soup","花生汤","huā shēng tāng"],["With you tiao","油条","yóu tiáo"]], note:"In the morning. Bubble tea after lunch!" }, o:["wu","re"] },
   FC: { e:"🍉🧀", n:"The Influencer", l:"Bright colours, perfect angles, zero regrets.",
-        t:"Snow-top tea with nut crumble " + Z("归霞雪时","guī xiá xuě shí") + " at " + Z("茶满芳庭","chá mǎn fāng tíng"), o:["san","shao"] },
+        x:{ items:[["Snow-top tea with nut crumble","归霞雪时","guī xiá xuě shí"]], at:["茶满芳庭","chá mǎn fāng tíng"] }, o:["san","shao"] },
   FK: { e:"🍉☕", n:"Sunshine Hustler", l:"Endless energy, always on the go.",
-        t:"An iced fruit tea to power through Day 3 OTOT", o:["qi","shao"] },
+        x:{ items:[["Iced fruit tea","水果茶","shuǐ guǒ chá"]], note:"To power through Day 3 OTOT" }, o:["qi","shao"] },
   CK: { e:"🧀☕", n:"Café Hopper", l:"You judge a place by its vibe and its coffee.",
-        t:"Café hopping along Shapowei " + Z("沙坡尾","shā pō wěi") + " (last week's answer!)", o:["bu","re"] }
+        x:{ items:[["Café hopping at Shapowei","沙坡尾","shā pō wěi"]], note:"Last week's answer!" }, o:["bu","re"] }
 };
 
 const QUESTIONS = [
@@ -299,9 +301,12 @@ function finish(){
   const r = RESULTS[key];
   $("bar").style.width = "100%";
   $("rE").textContent = r.e; $("rN").textContent = r.n; $("rL").textContent = r.l;
-  $("rT").innerHTML = r.t;
+  const x = r.x;
+  $("rT").innerHTML = x.items.map(([en, zh, py]) => '<div class="ti"><div class="ten">' + en + '</div><div class="tzh">' + R(zh, py) + '</div></div>').join("") +
+    (x.at ? '<div class="tat">at <span class="tzh sm">' + R(x.at[0], x.at[1]) + '</span></div>' : '') +
+    (x.note ? '<p class="tnote">' + x.note + '</p>' : '');
   $("rO").innerHTML = r.o.map(k => '<span class="chip"><span class="c">' + R(G[k][0], G[k][1]) + '</span><span class="en">' + G[k][2] + '</span></span>').join("");
-  $("rNote").textContent = r.note || "";
+  $("rNote").textContent = r.tip || "";
   show("result");
 }
 
