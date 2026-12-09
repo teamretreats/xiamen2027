@@ -13,7 +13,7 @@
 <link rel="icon" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap&text=%E4%B8%80%E4%B8%83%E4%B8%89%E4%B9%8C%E4%BA%94%E4%BB%99%E5%85%A8%E5%86%B0%E5%88%86%E5%8A%A0%E5%8E%BB%E5%8F%B6%E5%92%96%E5%95%A1%E5%96%99%E5%9B%9B%E5%A5%B6%E5%AD%90%E5%B0%91%E5%B8%B8%E5%BA%AD%E5%BD%92%E5%BE%AE%E6%97%A0%E6%97%B6%E6%9D%A1%E6%9E%9C%E6%A0%91%E6%A1%82%E6%AD%A3%E6%B0%B4%E6%B1%A4%E6%B2%B9%E6%B5%B7%E6%B7%B1%E6%B8%A9%E6%BB%A1%E7%83%AD%E7%84%A6%E7%93%9C%E7%94%9F%E7%9B%96%E7%9F%B3%E7%A2%8E%E7%B3%96%E7%BB%BF%E8%8A%B1%E8%8A%B3%E8%8C%B6%E8%8D%89%E8%A5%BF%E8%A7%82%E8%B1%86%E9%93%81%E9%9B%AA%E9%9C%9E%E9%9F%B3%E9%A1%B6%E9%A6%A5%E9%B2%9C%E9%BE%99">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap&text=%E4%B8%80%E4%B8%83%E4%B8%89%E4%B9%8C%E4%B9%B3%E4%BA%94%E5%85%A8%E5%85%B8%E5%86%B0%E5%88%86%E5%8D%97%E5%8E%BB%E5%8F%AF%E5%8F%B6%E5%96%99%E5%A4%B4%E5%A5%B6%E5%AD%90%E5%B0%91%E5%B1%B1%E5%B8%83%E5%B8%B8%E5%BA%AD%E5%BB%BA%E5%BD%92%E5%BE%AE%E6%97%A0%E6%97%B6%E6%9A%B4%E6%9D%A8%E6%9E%9D%E6%9F%A0%E6%A0%91%E6%A1%83%E6%A5%82%E6%A6%84%E6%A9%84%E6%AD%A3%E6%B3%A2%E6%B5%AA%E6%B7%B1%E6%B8%A9%E6%BB%A1%E7%83%AD%E7%84%A6%E7%8F%8D%E7%8F%A0%E7%94%98%E7%9B%96%E7%A2%8E%E7%A6%8F%E7%B2%89%E7%B2%BF%E7%B3%96%E7%BA%A2%E7%BA%AF%E7%BB%8F%E7%BB%BF%E8%8A%8B%E8%8A%9D%E8%8A%B3%E8%8C%89%E8%8C%B6%E8%8D%89%E8%8E%89%E8%8E%93%E8%95%BE%E8%A7%82%E8%BE%BE%E9%85%AA%E9%87%8E%E9%97%BD%E9%98%BF%E9%9B%AA%E9%9C%9E%E9%9C%B2%E9%9C%B8%E9%9F%B3%E9%9F%B5%E9%B2%9C%E9%BB%91%E9%BC%93%E9%BE%99">
 <style>
 :root{
   --sea:#14324a; --sea-2:#1f4a68; --sand:#f7f1e7; --card:#fffdf9;
@@ -190,43 +190,44 @@ const G = {
   cw:["常温","cháng wēn","Room temperature"], re:["热","rè","Hot"]
 };
 
-// x: what to try. items = [English, Chinese, pinyin]; at = shop [Chinese, pinyin]; note = short extra line
+// x: what to try. items = [English, Chinese, pinyin]; at = shop [Chinese, pinyin]; atEn = shop in English; note = short extra line
+// Every drink is on the shop's current menu (checked 9 Dec 2026 against each shop's full listing on nckfhsm.com). None of the 3 shops sells coffee or hot drinks.
+const YS = ["一树一叶","yī shù yī yè"], CM = ["茶满芳庭","chá mǎn fāng tíng"];
 const RESULTS = {
   T: { e:"🍵", n:"Tea Purist", l:"You like your tea like your life: real, no shortcuts. Fujian is your homeland of tea.",
-       x:{ items:[["Tieguanyin fresh milk tea","铁观音鲜奶茶","tiě guān yīn xiān nǎi chá"]], at:["一树一叶","yī shù yī yè"] }, o:["san","shao"] },
+       x:{ items:[["Pure Minnan Tieguanyin tea","闽南观音纯茶","mǐn nán guān yīn chún chá"]], at:YS }, o:["bu","shao"] },
   H: { e:"🧋", n:"Topping Hoarder", l:"Why choose one when you can have everything? Your cup is a full meal.",
-       x:{ items:[["Seaweed jelly","海石花","hǎi shí huā"],["Grass jelly","仙草","xiān cǎo"],["Four-fruit dessert soup, in a cup","四果汤","sì guǒ tāng"]],
-           note:"Minnan toppings you won't find in SG" }, o:["wu","zc"] },
+       x:{ items:[["Brown sugar jelly & taro ice","黑糖粉粿芋头冰","hēi táng fěn guǒ yù tóu bīng"]], at:YS, note:"A Zhangzhou original, loaded with toppings" }, o:["wu","zc"] },
   F: { e:"🍉", n:"Fruit Fanatic", l:"Sunny, bubbly and always refreshing, just like your drinks.",
-       x:{ items:[["Watermelon with seaweed jelly","西瓜海石花","xī guā hǎi shí huā"]], at:["一树一叶","yī shù yī yè"] }, o:["qi","shao"] },
+       x:{ items:[["Starfruit & green olive tea","杨桃绿橄榄","yáng táo lǜ gǎn lǎn"]], atEn:"CUIDA" }, o:["qi","zc"] },
   C: { e:"🧀", n:"Cheese Foam Royalty", l:"Extra, aesthetic and worth every calorie. Your drink must look as good as it tastes.",
-       x:{ items:[["Caramel cheese-foam crushed ice","焦糖奶盖碎碎冰","jiāo táng nǎi gài suì suì bīng"]], at:["茶满芳庭","chá mǎn fāng tíng"],
+       x:{ items:[["Caramel cheese-foam crushed ice","焦糖奶盖碎碎冰","jiāo táng nǎi gài suì suì bīng"]], at:CM,
            note:"Crème brûlée foam on buffalo-milk tea, in a Minnan bamboo cup sleeve" }, o:["wei"], tip:"The foam is already sweet!" },
   K: { e:"☕", n:"Loyal Kopi Drinker", l:"Bubble tea? You're here for the caffeine and the company.",
-       x:{ items:[["Hot milk tea","奶茶","nǎi chá"]], atEn:"CUIDA",
-           note:"Its name is Hokkien for \"thirsty\" " + Z("喙焦","chhùi ta") + ". Even kopi lovers deserve one bubble tea!" }, o:["bu","re"] },
+       x:{ items:[["Gulangyu black tea","鼓浪红韵","gǔ làng hóng yùn"]], atEn:"CUIDA",
+           note:"The closest thing to kopi, named after Gulangyu! And CUIDA is Hokkien for \"thirsty\" " + Z("喙焦","chhùi ta") }, o:["bu","shao"] },
 
   // Mixes: when two personalities are close, you get both
   TH: { e:"🍵🧋", n:"Old-Soul Snacker", l:"You respect tradition, but never say no to extras.",
-        x:{ items:[["Mung bean with seaweed jelly","绿豆海石花","lǜ dòu hǎi shí huā"]], at:["一树一叶","yī shù yī yè"] }, o:["wu","shao"] },
+        x:{ items:[["Tieguanyin tea with attap seeds","闽南观音阿达子","mǐn nán guān yīn ā dá zǐ"]], at:YS, note:"Yes, the same attap chee as in our ice kachang!" }, o:["san","shao"] },
   TF: { e:"🍵🍉", n:"Garden Wanderer", l:"Fresh, floral and a little bit poetic.",
-        x:{ items:[["Osmanthus tea","馥馥桂子","fù fù guì zǐ"]], at:["茶满芳庭","chá mǎn fāng tíng"] }, o:["san","shao"] },
+        x:{ items:[["Fujian jasmine & wild hawthorn tea","福建茉莉野山楂","fú jiàn mò lì yě shān zhā"]], at:YS }, o:["wu","shao"] },
   TC: { e:"🍵🧀", n:"Elegant Sipper", l:"Classy on the outside, creamy on the inside.",
-        x:{ items:[["Snow-top fresh milk tea","雪顶鲜奶","xuě dǐng xiān nǎi"]], at:["一树一叶","yī shù yī yè"], note:"Pick the Tieguanyin tea base" }, o:["san","zc"] },
+        x:{ items:[["Crème brûlée fresh milk tea","布蕾鲜乳茶","bù lěi xiān rǔ chá"]], at:CM }, o:["san","shao"] },
   TK: { e:"🍵☕", n:"Caffeine Scholar", l:"Strong brew, sharp mind.",
-        x:{ items:[["Deep oolong","深深乌龙","shēn shēn wū lóng"]], at:["茶满芳庭","chá mǎn fāng tíng"] }, o:["bu","re"] },
+        x:{ items:[["Deep oolong","深深乌龙","shēn shēn wū lóng"]], at:CM }, o:["bu","shao"] },
   HF: { e:"🧋🍉", n:"Dessert Party", l:"Every cup is a celebration.",
-        x:{ items:[["Four-fruit dessert soup, in a cup","四果汤","sì guǒ tāng"]] }, o:["qi","zc"] },
+        x:{ items:[["Mango pomelo sago","经典杨枝甘露","jīng diǎn yáng zhī gān lù"]], atEn:"CUIDA", note:"Dessert in a cup!" }, o:["wu","zc"] },
   HC: { e:"🧋🧀", n:"The Maximalist", l:"Pearls? Yes. Foam? Also yes. More is more.",
-        x:{ items:[["Add cheese foam","加奶盖","jiā nǎi gài"]], note:"Say it with any drink you order!" }, o:["wu","shao"] },
-  HK: { e:"🧋☕", n:"Breakfast Champion", l:"You plan your whole day around meals.",
-        x:{ items:[["Peanut soup","花生汤","huā shēng tāng"],["With you tiao","油条","yóu tiáo"]], note:"For breakfast, then bubble tea after lunch!" }, o:[] },
+        x:{ items:[["Cheese-foam boba black tea","芝芝波霸红茶","zhī zhī bō bà hóng chá"]], atEn:"CUIDA" }, o:["wu","shao"] },
+  HK: { e:"🧋☕", n:"Caffeine Chewer", l:"Caffeine and chewy pearls in one cup? Say less.",
+        x:{ items:[["Pearl black tea with fresh milk","珍珠红茶鲜奶茶","zhēn zhū hóng chá xiān nǎi chá"]], atEn:"CUIDA" }, o:["wu","shao"] },
   FC: { e:"🍉🧀", n:"The Influencer", l:"Bright colours, perfect angles, zero regrets.",
-        x:{ items:[["Snow-top tea with nut crumble","归霞雪时","guī xiá xuě shí"]], at:["茶满芳庭","chá mǎn fāng tíng"] }, o:["san","shao"] },
+        x:{ items:[["Snow-top tea","归霞雪时","guī xiá xuě shí"]], at:CM, note:"As pretty as it sounds!" }, o:["san","shao"] },
   FK: { e:"🍉☕", n:"Sunshine Hustler", l:"Endless energy, always on the go.",
-        x:{ items:[["Iced fruit tea","水果茶","shuǐ guǒ chá"]], note:"To power through Day 3 OTOT" }, o:["qi","shao"] },
-  CK: { e:"🧀☕", n:"Café Hopper", l:"You judge a place by its vibe and its coffee.",
-        x:{ items:[["Cheese-foam coffee","奶盖咖啡","nǎi gài kā fēi"]], note:"Café-hop and find the best one!" }, o:["san","re"] }
+        x:{ items:[["Strawberry smashed-lemon tea","草莓暴柠","cǎo méi bào níng"]], atEn:"CUIDA", note:"To power through Day 3 OTOT" }, o:["qi","zc"] },
+  CK: { e:"🧀☕", n:"Café Hopper", l:"You judge a place by its vibe and its cup.",
+        x:{ items:[["Cheese & cocoa ice","奶酪可可冰","nǎi lào kě kě bīng"]], atEn:"CUIDA", note:"No coffee here, but cocoa and cheese foam get you close!" }, o:["san","shao"] }
 };
 
 const QUESTIONS = [
